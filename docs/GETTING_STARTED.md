@@ -59,10 +59,11 @@ The repository ships the release **metadata** in `models/v5.13.0/`
 | `car_classifier_coreml_fp16.mlpackage.zip` | — | iOS (Core ML) only |
 | `SHA256SUMS` | — | Integrity verification |
 
-Download into the release directory and verify checksums:
+Clone the repo, download the weights into the release directory and verify checksums:
 
 ```bash
-cd AutoVision  # repo root
+git clone https://github.com/bmoldo/carvision.git
+cd carvision  # repo root
 
 curl -L -o models/v5.13.0/car_classifier.tflite \
   https://github.com/bmoldo/carvision/releases/download/v5.13.0/car_classifier.tflite
@@ -77,6 +78,7 @@ sha256sum -c SHA256SUMS --ignore-missing
 # class_mapping.json: OK
 # model_manifest.json: OK
 # confusion_pairs.json: OK
+cd ../..  # back to the repo root
 ```
 
 Do not skip verification, and never mix files across releases: the SDKs
