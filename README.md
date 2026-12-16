@@ -19,6 +19,8 @@ AutoVision is a production-ready car recognition engine powered by EfficientNet-
 
 **Accuracy: 93.85% top-1 / 97.88% top-5** on a clean held-out validation set (21,381 images, 897 classes). See [docs/MODEL_CARD.md](docs/MODEL_CARD.md) for full details and limitations.
 
+> **Evaluating v5.13.0?** Read the [known gaps and issues](docs/KNOWN_GAPS_v5.13.md) first, especially for exotics and factory variants.
+
 > **New integrator?** The step-by-step zero-to-first-classification guide (weights download + verification, Python SDK, Docker API, Android, production checklist, troubleshooting) is [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
 
 ## Quick Start
