@@ -6,6 +6,7 @@ COPY api/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY sdk/python /app/sdk/python
+ENV PYTHONPATH=/app/sdk/python
 COPY api/server.py /app/server.py
 
 # Models are mounted as a volume at runtime

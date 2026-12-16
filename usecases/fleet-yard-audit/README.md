@@ -35,7 +35,7 @@ Large operations (hundreds of branches × dozens of stills) should run the
 **ONNX export with `onnxruntime-gpu`**: the SDK auto-selects the ONNX backend
 for `.onnx` weights and prefers `CUDAExecutionProvider` when available —
 no code change, just point `--model-dir` at a release directory containing
-the `.onnx` file. TFLite (`tflite-runtime`) remains the right choice for a
+the `.onnx` file. TFLite (`ai-edge-litert`) remains the right choice for a
 small on-site box. See the install matrix in
 [Getting Started, section 3.1](../../docs/GETTING_STARTED.md#31-install).
 

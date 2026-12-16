@@ -266,24 +266,23 @@ class AutoVision:
             raise ModelLoadError(f"Model file not found: {self.model_path}")
         try:
             try:
-                import tflite_runtime.interpreter as tflite
-
-                self._interpreter = tflite.Interpreter(
-                    model_path=str(self.model_path)
-                )
+                from ai_edge_litert.interpreter import Interpreter
             except ImportError:
-                import tensorflow as tf
+                try:
+                    from tflite_runtime.interpreter import Interpreter
+                except ImportError:
+                    import tensorflow as tf
 
-                self._interpreter = tf.lite.Interpreter(
-                    model_path=str(self.model_path)
-                )
+                    Interpreter = tf.lite.Interpreter
+
+            self._interpreter = Interpreter(model_path=str(self.model_path))
 
             self._interpreter.allocate_tensors()
             self._input_details = self._interpreter.get_input_details()
             self._output_details = self._interpreter.get_output_details()
         except ImportError as exc:
             raise ModelLoadError(
-                "TFLite backend requires tflite-runtime or tensorflow"
+                "TFLite backend requires ai-edge-litert, tflite-runtime or tensorflow"
             ) from exc
         except Exception as exc:
             raise ModelLoadError(

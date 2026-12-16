@@ -65,7 +65,7 @@ The server loads the release directory (default `/app/models/v5.13.0`, override 
 Best for: data pipelines, Jupyter notebooks, batch analysis.
 
 ```bash
-pip install autovision[tflite]  # or autovision[onnx] for GPU
+pip install -e "sdk/python[tflite]"  # or "sdk/python[onnx]" for GPU
 ```
 
 ```python

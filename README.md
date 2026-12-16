@@ -26,7 +26,8 @@ AutoVision is a production-ready car recognition engine powered by EfficientNet-
 ### Python SDK
 
 ```bash
-pip install autovision
+git clone https://github.com/bmoldo/carvision.git && cd carvision
+pip install -e "sdk/python[tflite]"
 ```
 
 ```python
@@ -64,7 +65,7 @@ if (result.rejected) {
 ### REST API
 
 ```bash
-docker build -t autovision-api api/
+docker build -t autovision-api -f api/Dockerfile .
 docker run -p 8000:8000 -v ./models:/app/models autovision-api
 
 curl -X POST http://localhost:8000/classify \

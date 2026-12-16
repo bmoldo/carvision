@@ -11,9 +11,9 @@ setup(
         "Pillow>=9.0",
     ],
     extras_require={
-        "tflite": ["tflite-runtime>=2.14"],
+        "tflite": ["ai-edge-litert>=2.0"],
         "onnx": ["onnxruntime>=1.16"],
         "tf": ["tensorflow>=2.14"],
-        "all": ["tflite-runtime>=2.14", "onnxruntime>=1.16"],
+        "all": ["ai-edge-litert>=2.0", "onnxruntime>=1.16"],
     },
 )

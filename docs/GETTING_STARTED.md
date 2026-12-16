@@ -99,12 +99,12 @@ Then install **one** inference backend:
 
 | Backend | Install | When to use |
 |---|---|---|
-| `tflite-runtime` | `pip install -e "sdk/python[tflite]"` | **Recommended.** Small, fast CPU inference on Linux x86_64/ARM. Runs the released `.tflite` weights. |
-| `tensorflow` | `pip install -e "sdk/python[tf]"` | Fallback where `tflite-runtime` wheels are unavailable (e.g. Windows, some macOS setups). Heavyweight (~GBs) but runs the same `.tflite` file. |
+| `ai-edge-litert` | `pip install -e "sdk/python[tflite]"` | **Recommended.** Small, fast CPU inference on Linux x86_64/ARM. Runs the released `.tflite` weights. |
+| `tensorflow` | `pip install -e "sdk/python[tf]"` | Fallback where `ai-edge-litert` wheels are unavailable (e.g. Windows, some macOS setups). Heavyweight (~GBs) but runs the same `.tflite` file. |
 | `onnxruntime` | `pip install -e "sdk/python[onnx]"` | Server deployments wanting GPU (`CUDAExecutionProvider`) or maximum CPU throughput. Requires the `.onnx` export of the weights (server format — contact for access if not in your release bundle). |
 
 The SDK picks the backend by weight-file extension: `.tflite` tries
-`tflite-runtime` first, then `tensorflow`; `.onnx` uses `onnxruntime`.
+`ai-edge-litert` first, then `tensorflow`; `.onnx` uses `onnxruntime`.
 
 ### 3.2 First classification
 
@@ -302,13 +302,13 @@ Before going live:
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `ModelLoadError: No model weights found in models/v5.13.0` | Weights not downloaded — the repo only ships metadata JSONs. | Download `car_classifier.tflite` from the [release](https://github.com/bmoldo/carvision/releases/tag/v5.13.0) into `models/v5.13.0/` and verify checksums (section 2). |
-| `ModelLoadError: TFLite backend requires tflite-runtime or tensorflow` | No inference backend installed. | `pip install -e "sdk/python[tflite]"` (Linux) or `[tf]` / `[onnx]` per the matrix in section 3.1. |
+| `ModelLoadError: TFLite backend requires ai-edge-litert or tensorflow` | No inference backend installed. | `pip install -e "sdk/python[tflite]"` (Linux) or `[tf]` / `[onnx]` per the matrix in section 3.1. |
 | `MappingMismatchError: class_mapping has N entries but the manifest declares num_classes=897` | Mixed files from different releases, or a truncated download. | Re-download **all** files from the same release tag; verify with `SHA256SUMS`. Never hand-edit `class_mapping.json`. |
 | API returns `401` `unauthorized` | Missing/wrong `X-API-Key` header, or key not in `AUTOVISION_API_KEYS`. | Send the header exactly as configured (`-H "X-API-Key: $AV_KEY"`); keys are never accepted in the query string. Check container env: `docker exec autovision env \| grep AUTOVISION`. |
 | API returns `422` `invalid_image` | Upload accepted but not decodable — corrupt file, HTML error page saved as `.jpg`, HEIC/AVIF, etc. | Send real JPEG/PNG/WebP under 10 MB; set the part's content type (`-F "image=@photo.jpg;type=image/jpeg"`). Convert HEIC before upload. |
 | API returns `503` `model_not_loaded` | Server started without weights (check startup logs). | Mount the models volume correctly (`-v "$(pwd)/models:/app/models"`) and confirm `models/v5.13.0/car_classifier.tflite` exists on the host. |
-| Slow CPU inference (seconds per image) | Full TensorFlow fallback, cold-start per image, or an undersized container. | Prefer `tflite-runtime` over `tensorflow`; create **one** `AutoVision` instance and reuse it (model load is the expensive part); give the container real CPU quota; for server throughput or GPU, use the ONNX weights with `onnxruntime` / `onnxruntime-gpu`. |
-| High memory usage | Full TensorFlow import (~GBs) or one engine instance per request. | Switch to `tflite-runtime` (tiny footprint); construct the engine once per process, not per request; the model itself needs well under 1 GB. |
+| Slow CPU inference (seconds per image) | Full TensorFlow fallback, cold-start per image, or an undersized container. | Prefer `ai-edge-litert` over `tensorflow`; create **one** `AutoVision` instance and reuse it (model load is the expensive part); give the container real CPU quota; for server throughput or GPU, use the ONNX weights with `onnxruntime` / `onnxruntime-gpu`. |
+| High memory usage | Full TensorFlow import (~GBs) or one engine instance per request. | Switch to `ai-edge-litert` (tiny footprint); construct the engine once per process, not per request; the model itself needs well under 1 GB. |
 
 Still stuck? Commercial licensing and evaluation support:
 **bogdanmoldovan29@gmail.com**.

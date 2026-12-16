@@ -6,13 +6,13 @@ SDK version 0.2.0 — supports the v5.13 car-recognition model (897 classes:
 ## Installation
 
 ```bash
-pip install autovision
+pip install -e sdk/python
 
 # With TFLite backend (recommended for edge/mobile)
-pip install autovision[tflite]
+pip install -e "sdk/python[tflite]"
 
 # With ONNX backend (recommended for server)
-pip install autovision[onnx]
+pip install -e "sdk/python[onnx]"
 ```
 
 ## Usage
@@ -126,4 +126,4 @@ manifest):
 
 - Python 3.9+
 - NumPy, Pillow
-- One of: `tflite-runtime`, `tensorflow`, or `onnxruntime`
+- One of: `ai-edge-litert`, `tensorflow`, or `onnxruntime`
