@@ -1,7 +1,7 @@
 # AutoVision Python SDK
 
 SDK version 0.2.0 — supports the v5.13 car-recognition model (897 classes:
-896 car model-generations + 1 background class, 76 makes, EfficientNet-V2-S).
+896 car classes + 1 background class, 76 makes, EfficientNet-V2-S).
 
 ## Installation
 

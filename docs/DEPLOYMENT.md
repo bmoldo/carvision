@@ -80,8 +80,8 @@ The SDK loads the release directory via its manifest — model file, class mappi
 ## Option 4: Edge Devices
 
 The TFLite model runs on:
-- Raspberry Pi 4+ (ARM, ~500ms inference)
-- Jetson Nano/Xavier (GPU delegate, ~50ms)
+- Raspberry Pi 4+ (ARM)
+- Jetson Nano/Xavier (GPU delegate)
 - Coral Edge TPU (requires INT8 quantized model — not yet available)
 
 ## Model Distribution

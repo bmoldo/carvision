@@ -46,8 +46,8 @@ DEFAULT_API_URL = "http://localhost:8000"
 
 # Client-side floor applied on top of engine gating. The engine's per-rarity
 # thresholds (0.4-0.7) are tuned for general use; claims triage wants a much
-# stricter bar. Confidence is calibrated (ECE 0.049), so 0.85 reads as
-# roughly "85% probability this is the right class".
+# stricter bar. Confidence is not a probability of being right: tune this
+# value on your own photos.
 DEFAULT_MIN_CONFIDENCE = 0.85
 
 

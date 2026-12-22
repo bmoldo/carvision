@@ -26,7 +26,7 @@ Contents:
 | | On-device SDK (Python / Android / iOS) | Self-hosted REST API |
 |---|---|---|
 | **Deployment** | Embedded in your app/process | Docker container you run |
-| **Latency** | < 50 ms on-device (Android GPU) | ~100–200 ms (network + inference) |
+| **Latency** | Depends on the device; no network round trip | Inference plus network |
 | **Privacy** | Images never leave the device | Images sent to your server |
 | **Scaling** | Per-device / per-process | Horizontal behind a load balancer |
 | **Best for** | Mobile apps, edge devices, batch scripts colocated with images | Web backends, multi-language stacks, centralized batch processing |

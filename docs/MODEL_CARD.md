@@ -1,6 +1,6 @@
 # AutoVision Model Card — v5.13.0
 
-This card describes what the AutoVision car recognition model does, what it does not do, and how it was evaluated. It is written for engineering and procurement evaluation; claims below are limited to what we have measured.
+This card describes what the AutoVision car recognition model does, what it does not do, and how it was evaluated. It is written for engineering and procurement evaluation; accuracy, calibration and latency figures from earlier versions of this card have been withdrawn (see Evaluation).
 
 ## Model Details
 
@@ -10,8 +10,8 @@ This card describes what the AutoVision car recognition model does, what it does
 | Taxonomy version | 5.13.0-897 |
 | Architecture | EfficientNet-V2-S, single classification head |
 | Input | 384 x 384 RGB, center-cropped, ImageNet mean/std normalization |
-| Output | 897 class logits: 896 car model-generation classes + 1 background/non-car class |
-| Formats | TFLite FP16 (44 MB, primary), Core ML mlpackage FP16 (iOS), ONNX (server) |
+| Output | 897 class logits: 896 car classes + 1 background/non-car class |
+| Formats | TFLite FP16 (44 MB, primary), Core ML mlpackage FP16 (iOS). No ONNX file is in the public release |
 | FP16 parity | Verified 32/32 top-1 agreement vs FP32 on sampled validation images |
 | Training data | ~156k images, curated and deduplicated (byte-level and decode-verified) |
 | License | Dual: PolyForm Noncommercial 1.0.0 / commercial license ([LICENSE](../LICENSE), [LICENSE-COMMERCIAL.md](../LICENSE-COMMERCIAL.md)) |
@@ -22,18 +22,18 @@ Classification of **exterior photos of cars** with a **single dominant vehicle**
 
 ## What It Can Do
 
-- **Make / model / generation identification** across 896 model-generation classes and 76 makes, distinguishing facelifts and redesigns (e.g., BMW 3 Series E90 vs F30).
+- **Make / model / generation identification** across 896 car classes and 76 makes. Many classes are a specific generation (e.g., BMW 3 Series F30 and G20); others cover a whole model.
 - **Production year ranges** attached to each predicted class.
 - **Rarity tags** per class across six tiers: COMMON (150 classes), UNCOMMON (415), RARE (182), ULTRA_RARE (66), EPIC (39), LEGENDARY (44).
 - **Non-car rejection** via a dedicated background class plus softmax gating.
-- **Calibrated confidence scores** (ECE 0.049) — scores can be treated as approximate probabilities.
-- **On-device inference under 50 ms** on modern Android phones with GPU delegate.
+- **Confidence scores** on every prediction. Do not treat them as probabilities: a car outside the taxonomy can still score very high.
+- **On-device inference**, with GPU delegate support in the Android SDK. No latency figure is published yet.
 
 ## What It Cannot Do
 
 Be explicit with your users about these limits:
 
-- **Closed taxonomy.** The model only knows the 896 covered model-generations. A car outside the taxonomy **will be mapped to its nearest covered lookalike or rejected** — it cannot say "unknown car model X". If coverage of a specific class matters to you, check `models/v5.13.0/class_mapping.json` before integrating.
+- **Closed taxonomy.** The model only knows the 896 covered classes. A car outside the taxonomy **is often given the name of its closest relative, sometimes with very high confidence** — it cannot say "unknown car model X". If coverage of a specific class matters to you, check `models/v5.13.0/class_mapping.json` before integrating.
 - **No trim, engine, or drivetrain detection.** It cannot distinguish a 320i from a 330d, or AWD from RWD, unless they are separate classes in the taxonomy.
 - **No color, damage, license plate, or VIN reading.** It is a classifier, not an inspection or OCR system.
 - **Not a vehicle detector or counter.** It assumes a single dominant vehicle; it does not localize vehicles or handle multi-car scenes.
@@ -57,13 +57,9 @@ Rejection is a first-class outcome, built into the SDKs and API. Responses inclu
 
 ## Evaluation
 
-| Metric | Value | Dataset |
-|--------|-------|---------|
-| Top-1 accuracy | 93.85% | Clean held-out validation set, 21,381 images, 897 classes |
-| Top-5 accuracy | 97.88% | Same |
-| Calibration (ECE) | 0.049 | Same |
+We do not publish an accuracy figure yet. Our internal validation images were split photo by photo, not car by car, so that score cannot show how the model does on cars it has not seen. An independent test set is planned. Until then, test it on your own photos; the 30-day evaluation is there for that. Expect wrong answers as well as rejections.
 
-**Important:** real-world accuracy on uncurated street photos is lower than clean validation accuracy. Rejection thresholds are deliberately tuned precision-over-recall — the engine prefers rejecting an image over returning a wrong answer. Evaluate on your own image distribution before committing to accuracy targets.
+Earlier versions of this card quoted accuracy, calibration (ECE) and latency figures. They have been withdrawn: the first two came from that internal validation split, and the latency figure has no recorded device measurement behind it.
 
 ## Fairness, Geography, and Responsible Use
 

@@ -85,7 +85,7 @@ Each entry in `predictions` (and `top1`):
 | `year_start` | int | Production start year (class metadata) |
 | `year_end` | int | Production end year (class metadata) |
 | `rarity` | string | `COMMON`, `UNCOMMON`, `RARE`, `ULTRA_RARE`, `EPIC`, or `LEGENDARY` |
-| `confidence` | number | Calibrated softmax score, 0–1 |
+| `confidence` | number | Softmax score, 0–1 |
 
 ### Example: accepted prediction
 

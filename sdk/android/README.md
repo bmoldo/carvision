@@ -5,9 +5,8 @@ Engine version: **0.2.0** — built for model **v5.13.0**.
 ## Model facts (v5.13.0)
 
 - EfficientNet-V2-S, TFLite FP16 (44 MB)
-- 897 classes = 896 car model-generations + 1 background class (`zzz_background`, index 896)
+- 897 classes = 896 car classes + 1 background class (`zzz_background`, index 896)
 - 76 makes
-- 93.85% top-1 validation accuracy
 - Input: 384×384 RGB, center crop, ImageNet mean/std normalization
 - Rarity tiers: `COMMON`, `UNCOMMON`, `RARE`, `ULTRA_RARE`, `EPIC`, `LEGENDARY` (plus `BACKGROUND` for the background class)
 

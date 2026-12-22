@@ -47,7 +47,7 @@ DEFAULT_API_URL = "http://localhost:8000"
 
 # Only alert on CONFIDENT contradictions -- a high-throughput lane cannot
 # afford false alarms, and the enrichment must never make the lane less
-# reliable than plain ANPR. Confidence is calibrated (ECE 0.049).
+# reliable than plain ANPR. Tune this value on your own lane photos.
 ALERT_CONFIDENCE = 0.80
 
 # Rarity tiers that suggest the VIP/valet flow at sites that have one.

@@ -40,8 +40,7 @@ DEFAULT_API_URL = "http://localhost:8000"
 # Product rule: only autofill silently when the accepted top-1 confidence is
 # at least this high. Between the engine's own gating threshold and this value
 # we still *suggest*, but mark the suggestion as needing confirmation.
-# (Engine confidence is calibrated -- ECE 0.049 -- so this reads as a
-# probability.)
+# (Confidence is not a probability of being right: tune this on your photos.)
 AUTOFILL_CONFIDENCE = 0.75
 
 # Only raise a mislabel/fraud flag when the prediction contradicting the

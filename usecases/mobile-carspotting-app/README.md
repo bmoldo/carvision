@@ -24,9 +24,9 @@ thrill of the `EPIC` and `LEGENDARY` find.
   `COMMON` (150 classes), `UNCOMMON` (415), `RARE` (182), `ULTRA_RARE` (66),
   `EPIC` (39), `LEGENDARY` (44) — a ready-made gamification ladder.
 - **Generation-level ID** is exactly the enthusiast's language: spotting an
-  E90 is not the same as spotting an F30.
-- **On-device and offline-first.** The 44 MB FP16 model runs under 50 ms on
-  modern phones with the GPU delegate. No network needed at the trackside car
+  F30 is not the same as spotting a G20.
+- **On-device and offline-first.** The 44 MB FP16 model runs on the phone,
+  with GPU delegate support. No network needed at the trackside car
   meet with zero bars — and a genuine privacy pitch: **photos never leave the
   phone**. No upload consent flows, no image retention policy to write, no
   server bill that scales with your DAU.
@@ -167,7 +167,7 @@ when (val outcome = spotter.spot(bitmap)) {
 
 Renders, toys, posters, and game screenshots degrade accuracy — decide
 whether "spotting" a poster counts in your game rules before players decide
-for you. The taxonomy is 896 model-generations with a US/EU skew: a
+for you. The taxonomy is 896 car classes with a US/EU skew: a
 JDM-import meet will produce more `low_confidence` results than a suburban
 parking lot. And rarity is a *class-level* tag, not a market-value estimate —
 see [MODEL_CARD.md](../../docs/MODEL_CARD.md) for the full limits list.

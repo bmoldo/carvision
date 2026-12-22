@@ -2,32 +2,24 @@
 
 ## Classification Capabilities
 
-- **897 classes**: 896 car model-generations + 1 background/non-car class
+- **897 classes**: 896 car classes + 1 background/non-car class
 - **76 makes**: Acura, Alfa Romeo, Alpine, Aston Martin, Audi, Bentley, BMW, Bugatti, Buick, BYD, Cadillac, Chevrolet, Chrysler, Citroen, Cupra, Dacia, Dodge, DS, Ferrari, Fiat, Fisker, Ford, Geely, Genesis, GMC, Great Wall, Haval, Honda, Hyundai, Infiniti, Jaguar, Jeep, Kia, Koenigsegg, KTM, Lada, Lamborghini, Lancia, Land Rover, Lexus, Lincoln, London Taxi, Lotus, Lucid, Maserati, Maxus, Mazda, McLaren, Mercedes-AMG, Mercedes-Benz, MG, Mini, Mitsubishi, Mitsuoka, Nissan, Opel, Pagani, Peugeot, Polestar, Porsche, Ram, Renault, Rivian, Rolls-Royce, Seat, Skoda, Smart, SsangYong, Subaru, Suzuki, Tesla, Toyota, TVR, Vauxhall, Volkswagen, Volvo
-- **Generation-level granularity**: Distinguishes facelifts and redesigns (e.g., BMW 3 Series E46 vs F30 vs G20)
+- **Generation-level granularity**: Many classes are a specific generation (e.g., BMW 3 Series F30 and G20); others cover a whole model
 - **Year ranges**: Each class includes production year range (class metadata, not per-image estimation)
 
 ## Model Architecture
 
 - **Backbone**: EfficientNet-V2-S
 - **Input**: 384 x 384 RGB, ImageNet normalization
-- **Output**: 897 class logits (896 model-generations + background)
+- **Output**: 897 class logits (896 car classes + background)
 - **Formats**:
   - TFLite FP16, 44 MB (primary; verified 32/32 top-1 parity vs FP32 on sampled validation images)
   - Core ML mlpackage FP16 (iOS)
-  - ONNX (server)
+  - ONNX: supported by the Python SDK, but no ONNX file is in the public release
 
 ## Accuracy
 
-Model v5.13.0, clean held-out validation set (21,381 images, 897 classes):
-
-| Metric | Value |
-|--------|-------|
-| Top-1 Accuracy | 93.85% |
-| Top-5 Accuracy | 97.88% |
-| Calibration (ECE) | 0.049 |
-
-> Real-world accuracy on uncurated street photos is lower than clean validation accuracy. Rejection thresholds are tuned to favor precision over recall: the engine would rather reject an image than return a wrong answer. See [MODEL_CARD.md](MODEL_CARD.md).
+No accuracy figure is published for v5.13.0, because there is no independent test result yet. See [MODEL_CARD.md](MODEL_CARD.md).
 
 ## Rarity Classification
 
@@ -71,9 +63,4 @@ Every response carries three independent versions:
 
 ## Performance
 
-| Platform | Latency | Notes |
-|----------|---------|-------|
-| Android (GPU) | ~30-50ms | With TFLite GPU delegate |
-| Android (CPU) | ~150-300ms | 4-thread inference |
-| Python (CPU) | ~200-400ms | TFLite runtime |
-| Python (GPU) | ~50-100ms | ONNX with CUDA |
+No latency figures are published yet. Speed depends on the device and backend, so measure it on your target hardware.

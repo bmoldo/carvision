@@ -25,9 +25,8 @@ registration record?*
 - **Make/model/generation output** compares directly against registration
   records (which usually store make + model; generation comparison is
   optional and off by default here, since records rarely store it).
-- **Calibrated confidence** means the alert threshold is a real probability —
-  the script only alerts on *confident* contradictions, keeping false alarms
-  low in a high-throughput lane.
+- **A confidence threshold** means the script only alerts on *confident*
+  contradictions. Tune it on your own lane photos to control false alarms.
 - **Rejection gating** handles the realities of lane cameras (glare, rain,
   partial frames) by saying "couldn't verify" instead of guessing.
 

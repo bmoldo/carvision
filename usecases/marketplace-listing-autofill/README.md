@@ -21,7 +21,7 @@ production year range. The seller confirms instead of typing.
 - **Generation-level output** maps directly onto listing taxonomy fields —
   including the year range (`year_start`–`year_end`) to constrain the "year"
   dropdown to plausible values.
-- **Calibrated confidence** (ECE 0.049) lets you set a simple product rule:
+- **A confidence score** lets you set a simple product rule:
   auto-fill silently above a threshold, suggest below it.
 - **Rejection gating** keeps garbage out of the form: interior shots, document
   photos, and hand-on-hood selfies come back `not_a_car` instead of a wrong

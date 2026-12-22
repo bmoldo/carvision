@@ -27,8 +27,8 @@ vehicle's make/model/generation — and routes everything else to a human.
 - **Generation-level comparison** is the right granularity for consistency
   checks: "policy says Golf Mk7, photo shows a Mk7-era Golf" — without
   pretending to read a VIN.
-- **Calibrated confidence** supports the deliberately conservative thresholds
-  this domain requires.
+- **Confidence scores** let you set the deliberately conservative thresholds
+  this domain requires. Choose them by testing on your own photos.
 
 ## Conservative thresholds: precision over recall
 
@@ -91,6 +91,6 @@ python3 claims_intake.py photo1.jpg --policy-make BMW --policy-model "3 Series" 
 - A car outside the 896-class taxonomy is mapped to its nearest covered
   lookalike or rejected — check
   `models/v5.13.0/class_mapping.json` covers your book of business.
-- Real-world accuracy on claimant photos (night, rain, damage, odd angles) is
-  **lower** than the 93.85% clean-validation figure. Evaluate on your own
+- No accuracy figure is published, and claimant photos (night, rain, damage,
+  odd angles) are hard cases. Evaluate on your own
   intake distribution first, and keep a human in the loop **always**.

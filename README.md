@@ -1,23 +1,22 @@
 # AutoVision
 
-**Identify car make, model & generation from a single photo — 896 model-generations across 76 makes.**
+**Identify car make, model & generation from a single photo — 896 car classes across 76 makes.**
 
-AutoVision is a production-ready car recognition engine powered by EfficientNet-V2-S. It delivers generation-level granularity — distinguishing not just "BMW 3 Series" but "BMW 3 Series E90 (2005-2011)" from "BMW 3 Series F30 (2012-2018)" — and ships as an embeddable SDK for on-device inference or a self-hosted REST API.
+AutoVision is a car recognition engine powered by EfficientNet-V2-S. Many classes are split by generation, for example "BMW 3 Series F30 (2011-2018)" and "BMW 3 Series G20 (2018-2025)" — and ships as an embeddable SDK for on-device inference or a self-hosted REST API.
 
 ## Features
 
-- **897 classes** — 896 car model-generations + 1 background/non-car class
+- **897 classes** — 896 car classes + 1 background/non-car class
 - **76 makes** — from Acura to Volvo, including BYD, Cupra, Dacia, Koenigsegg, Lada, Lucid, Polestar, and Rivian
 - **Generation-level ID** — tells apart facelifts and redesigns
-- **On-device inference** — TFLite FP16 (44 MB) for mobile/edge, Core ML for iOS, ONNX for server
-- **< 50 ms latency** — on modern Android devices (GPU delegate)
+- **On-device inference** — TFLite FP16 (44 MB) for mobile/edge, Core ML model for iOS (no Swift SDK yet)
 - **Year range output** — each prediction includes production years
 - **Rarity classification** — Common, Uncommon, Rare, Ultra Rare, Epic, Legendary
 - **Rejection gating** — non-car, low-confidence, and ambiguous inputs are rejected explicitly, not guessed
-- **Calibrated confidence** — ECE 0.049; scores are usable as probabilities
+- **Confidence scores** — on every prediction, checked against a minimum per rarity tier
 - **Versioned responses** — every result carries `engine_version`, `model_version`, and `taxonomy_version`
 
-**Accuracy: 93.85% top-1 / 97.88% top-5** on a clean held-out validation set (21,381 images, 897 classes). See [docs/MODEL_CARD.md](docs/MODEL_CARD.md) for full details and limitations.
+**Accuracy:** no figure is published for v5.13.0, because there is no independent test result yet. Test it on your own photos. See [docs/MODEL_CARD.md](docs/MODEL_CARD.md) for details and limitations.
 
 > **Evaluating v5.13.0?** Read the [known gaps and issues](docs/KNOWN_GAPS_v5.13.md) first, especially for exotics and factory variants.
 
@@ -82,7 +81,7 @@ Full endpoint reference: [docs/API.md](docs/API.md).
 | | SDK | API |
 |---|---|---|
 | **Deployment** | Embedded in your app | Self-hosted server |
-| **Latency** | < 50 ms (on-device, GPU) | ~100-200 ms (network + inference) |
+| **Latency** | Depends on the device; no network round trip | Inference plus network |
 | **Privacy** | Images never leave device | Images sent to server |
 | **Platforms** | Android, iOS (Core ML), Python | Any (HTTP) |
 | **Scaling** | Per-device | Horizontal |
@@ -93,9 +92,8 @@ Full endpoint reference: [docs/API.md](docs/API.md).
 - **Version**: 5.13.0 (taxonomy `5.13.0-897`)
 - **Architecture**: EfficientNet-V2-S
 - **Input**: 384 x 384 RGB, ImageNet normalized
-- **Output**: 897 class logits (896 model-generations + background)
-- **Formats**: TFLite FP16 (44 MB, primary — verified 32/32 top-1 parity vs FP32), Core ML mlpackage FP16 (iOS), ONNX (server)
-- **Accuracy**: 93.85% top-1, 97.88% top-5 on the clean held-out validation set
+- **Output**: 897 class logits (896 car classes + background)
+- **Formats**: TFLite FP16 (44 MB, primary — verified 32/32 top-1 parity vs FP32), Core ML mlpackage FP16 (iOS). The Python SDK can also load ONNX, but no ONNX file is in the release
 - **Training data**: ~156k curated, deduplicated images
 
 Full details, intended use, and honest limitations: [docs/MODEL_CARD.md](docs/MODEL_CARD.md).
